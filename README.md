@@ -22,11 +22,14 @@ pip install reflex_rxchat
 
 ```python
 import reflex as rx
+from fastapi import FastAPI
 from reflex_rxchat.server.api import router
 
-app = rx.App()
+api = FastAPI()
+api.include_router(router)
+
 # Add your other configurations here
-app.api.include_router(router)
+app = rx.App(api_transformer=api)
 ```
 
 ## Add the conversation component into a page
@@ -46,6 +49,7 @@ def index() -> rx.Component:
 ```python
 # File: rxchat_demo/rxchat_demo.py
 
+from fastapi import FastAPI
 from rxconfig import config
 import reflex as rx
 from reflex_rxchat.server.api import router
@@ -62,9 +66,11 @@ def index() -> rx.Component:
     )
 
 
-app = rx.App()
+api = FastAPI()
+api.include_router(router)
+
+app = rx.App(api_transformer=api)
 app.add_page(index)
-app.api.include_router(router)
 ```
 
 # Contributing

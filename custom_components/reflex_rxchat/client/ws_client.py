@@ -64,6 +64,7 @@ class WebSocketChatClient:
                     )
 
     async def send_message(self, conversation_id: str, content: str):
+        assert self.username is not None, "connect() must be called before sending"
         await self.send(
             Message(
                 conversation_id=conversation_id, content=content, username=self.username
@@ -72,7 +73,7 @@ class WebSocketChatClient:
 
     async def send(self, message: ClientMessage):
         assert self.ws is not None, "ChatClient.ws can't be None when calling send()"
-        await self.ws.send_str(message.json())
+        await self.ws.send_str(message.model_dump_json())
 
     async def join_conversation(self, conversation_id: str):
         await self.send(RequestJoinConversation(conversation_id=conversation_id))
@@ -81,6 +82,7 @@ class WebSocketChatClient:
         await self.send(RequestLeaveConversation(conversation_id=conversation_id))
 
     async def message(self, conversation_id: str, content: str):
+        assert self.username is not None, "connect() must be called before sending"
         await self.send(
             Message(
                 conversation_id=conversation_id, username=self.username, content=content

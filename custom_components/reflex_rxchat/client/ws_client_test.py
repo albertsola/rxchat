@@ -56,7 +56,7 @@ async def test_send_message(client: WebSocketChatClient):
 
     # Directly sending the constructed message
     await client.send(message)
-    client.ws.send_str.assert_awaited_once_with(message.json())
+    client.ws.send_str.assert_awaited_once_with(message.model_dump_json())
 
 
 @pytest.mark.asyncio

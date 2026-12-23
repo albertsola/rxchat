@@ -1,5 +1,6 @@
 """Welcome to Reflex! This file showcases the custom component in a basic app."""
 
+from fastapi import FastAPI
 from rxconfig import config
 import reflex as rx
 from reflex_rxchat.server.api import router
@@ -16,6 +17,8 @@ def index() -> rx.Component:
     )
 
 
-app = rx.App()
+api = FastAPI()
+api.include_router(router)
+
+app = rx.App(api_transformer=api)
 app.add_page(index)
-app.api.include_router(router)
