@@ -1,6 +1,6 @@
 from typing import Optional, Dict, AsyncGenerator
 from abc import ABC, abstractmethod
-from .events import ServerMessage
+from .events import ClientMessage, ServerMessage
 from .models import Conversation
 from fastapi import WebSocket
 
@@ -16,7 +16,7 @@ class WebSocketClientHandlerInterface(ABC):
         pass
 
     @abstractmethod
-    async def receive(self) -> AsyncGenerator[ServerMessage, None]:
+    async def receive(self) -> AsyncGenerator[ClientMessage, None]:
         pass
 
     @abstractmethod

@@ -1,17 +1,18 @@
-import reflex as rx
+from pydantic import BaseModel
 
-from .events import Message
+from .events import ServerMessage
 
 
-class Conversation(rx.Model):
+class Conversation(BaseModel):
     id: str
     title: str
     usernames: list[str] = []
-    messages: list[Message] = []
+    messages: list[ServerMessage] = []
 
-    def add_message(self, message: Message):
-        if message.username not in self.usernames:
-            self.usernames.append(message.username)
+    def add_message(self, message: ServerMessage):
+        username: str | None = getattr(message, "username", None)
+        if username is not None and username not in self.usernames:
+            self.usernames.append(username)
         self.messages.append(message)
 
     def remove_user(self, username: str):

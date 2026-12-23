@@ -4,6 +4,7 @@ from . import logger
 from .interfaces import WebSocketClientHandlerInterface, ChatServerInterface
 from .events import (
     EventType,
+    ClientMessage,
     ServerMessage,
     Message,
     RequestJoinConversation,
@@ -52,7 +53,7 @@ class WebSocketClientHandler(WebSocketClientHandlerInterface):
                 del users[self.username]
             await self.close()
 
-    async def receive(self) -> AsyncGenerator[ServerMessage, None]:  # type: ignore
+    async def receive(self) -> AsyncGenerator[ClientMessage, None]:  # type: ignore
         try:
             while True:
                 data = await self.ws.receive_json()
@@ -77,7 +78,7 @@ class WebSocketClientHandler(WebSocketClientHandlerInterface):
             pass
 
     async def send(self, message: ServerMessage) -> None:
-        await self.ws.send_text(message.json())
+        await self.ws.send_text(message.model_dump_json())
 
     async def close(self):
         if self.is_connected():

@@ -1,9 +1,9 @@
 from typing import Literal, Union
 
-import reflex as rx
-
 from datetime import datetime
 from enum import StrEnum
+
+from pydantic import BaseModel
 
 
 class EventType(StrEnum):
@@ -15,35 +15,35 @@ class EventType(StrEnum):
     CONVERSATION_MESSAGE = "conversation.message"
 
 
-class ResponseJoinConversation(rx.Model):
+class ResponseJoinConversation(BaseModel):
     event: Literal[EventType.RESPONSE_CONVERSATION_JOIN] = EventType.RESPONSE_CONVERSATION_JOIN
     conversation_id: str
     users: list[str]
 
 
-class RequestJoinConversation(rx.Model):
+class RequestJoinConversation(BaseModel):
     event: Literal[EventType.REQUEST_CONVERSATION_JOIN] = EventType.REQUEST_CONVERSATION_JOIN
     conversation_id: str
 
 
-class RequestLeaveConversation(rx.Model):
+class RequestLeaveConversation(BaseModel):
     event: Literal[EventType.REQUEST_CONVERSATION_LEAVE] = EventType.REQUEST_CONVERSATION_LEAVE
     conversation_id: str
 
 
-class EventUserJoinConversation(rx.Model):
+class EventUserJoinConversation(BaseModel):
     event: Literal[EventType.EVENT_CONVERSATION_JOIN] = EventType.EVENT_CONVERSATION_JOIN
     username: str
     conversation_id: str
 
 
-class EventUserLeaveConversation(rx.Model):
+class EventUserLeaveConversation(BaseModel):
     event: Literal[EventType.EVENT_CONVERSATION_LEAVE] = EventType.EVENT_CONVERSATION_LEAVE
     username: str
     conversation_id: str
 
 
-class Message(rx.Model):
+class Message(BaseModel):
     event: Literal[EventType.CONVERSATION_MESSAGE] = EventType.CONVERSATION_MESSAGE
     timestamp: datetime = datetime.now()
     conversation_id: str | None = None

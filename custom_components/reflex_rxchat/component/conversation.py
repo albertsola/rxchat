@@ -96,10 +96,10 @@ class ConversationMessagesComponent(Component):
     def event(cls, event: ServerMessage, *args) -> Component:
         return rx.match(
             event.event,
-            (EventType.CONVERSATION_MESSAGE, cls.message(event)),
-            (EventType.EVENT_CONVERSATION_JOIN, cls.join(event)),
-            (EventType.EVENT_CONVERSATION_LEAVE, cls.leave(event)),
-            (EventType.RESPONSE_CONVERSATION_JOIN, cls.join_response(event)),
+            (EventType.CONVERSATION_MESSAGE, cls.message(event)),  # type: ignore[arg-type]
+            (EventType.EVENT_CONVERSATION_JOIN, cls.join(event)),  # type: ignore[arg-type]
+            (EventType.EVENT_CONVERSATION_LEAVE, cls.leave(event)),  # type: ignore[arg-type]
+            (EventType.RESPONSE_CONVERSATION_JOIN, cls.join_response(event)),  # type: ignore[arg-type]
             (rx.text(f"Unknown event type {event.event}")),
         )
 

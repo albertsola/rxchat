@@ -37,7 +37,7 @@ async def test_handler_conversation_message():
     ws.receive_json.side_effect = [
         {
             "event": EventType.CONVERSATION_MESSAGE,
-            "conversation_id": 123,
+            "conversation_id": "123",
             "username": "alice",
             "content": "Hello",
         },
@@ -69,11 +69,11 @@ async def test_handler_join_and_leave_requests():
     ws.receive_json.side_effect = [
         {
             "event": EventType.REQUEST_CONVERSATION_JOIN,
-            "conversation_id": 123,
+            "conversation_id": "123",
         },
         {
             "event": EventType.REQUEST_CONVERSATION_LEAVE,
-            "conversation_id": 123,
+            "conversation_id": "123",
         },
     ]
 
@@ -125,7 +125,7 @@ async def test_send_method():
     )
 
     await handler.send(msg)
-    ws.send_text.assert_awaited_once_with(msg.json())
+    ws.send_text.assert_awaited_once_with(msg.model_dump_json())
 
 
 @pytest.mark.asyncio
@@ -135,13 +135,13 @@ async def test_receive_method():
     ws.receive_json.side_effect = [
         {
             "event": EventType.CONVERSATION_MESSAGE,
-            "conversation_id": 123,
+            "conversation_id": "123",
             "username": "test user",
             "content": "Hello",
         },
         {
             "event": EventType.CONVERSATION_MESSAGE,
-            "conversation_id": 123,
+            "conversation_id": "123",
             "username": "test user",
             "content": "world",
         },

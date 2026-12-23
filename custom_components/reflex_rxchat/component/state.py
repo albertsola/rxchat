@@ -7,7 +7,8 @@ from reflex_rxchat.server import ServerMessage, EventType
 
 from reflex_rxchat.client import ChatRestClient
 
-CHAT_ENDPOINT: str = "http://localhost:8000"
+# The chat API is served by the Reflex backend, whose port depends on the run mode.
+CHAT_ENDPOINT: str = rx.config.get_config().api_url
 chat: ChatRestClient = ChatRestClient(CHAT_ENDPOINT)
 
 
@@ -28,6 +29,10 @@ class ChatState(rx.State):
     @rx.var(cache=True)
     def conversation_user_count(self) -> int:
         return len(self.conversation_users)
+
+    @rx.event
+    def set_username(self, username: str):
+        self.username = username
 
     @rx.event(background=True)
     async def connect(self):
